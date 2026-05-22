@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}链接管理{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <h1>链接管理</h1>
+
+    <form method="POST" action="{{ url_for('admin.create_link') }}" class="inline-form">
+        <input type="text" name="name" placeholder="名称" required>
+        <input type="url" name="url" placeholder="URL" required>
+        <input type="text" name="description" placeholder="描述">
+        <input type="number" name="sort_order" placeholder="排序" value="0">
+        <label><input type="checkbox" name="is_active" checked> 启用</label>
+        <button type="submit" class="btn-primary">添加</button>
+    </form>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>URL</th>
+                <th>描述</th>
+                <th>排序</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for link in links %}
+            <tr>
+                <td>{{ link.id }}</td>
+                <td>{{ link.name }}</td>
+                <td><a href="{{ link.url }}" target="_blank">{{ link.url }}</a></td>
+                <td>{{ link.description or '-' }}</td>
+                <td>{{ link.sort_order }}</td>
+                <td>
+                    {% if link.is_active %}
+                    <span class="badge badge-success">启用</span>
+                    {% else %}
+                    <span class="badge badge-secondary">禁用</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.delete_link', id=link.id) }}" style="display:inline;">
+                        <button type="submit" onclick="return confirm('确定删除?')">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

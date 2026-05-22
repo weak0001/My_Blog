@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}评论管理{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <h1>评论管理</h1>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>文章</th>
+                <th>用户</th>
+                <th>内容</th>
+                <th>状态</th>
+                <th>时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comment in comments.items %}
+            <tr>
+                <td>{{ comment.id }}</td>
+                <td><a href="{{ url_for('blog.post', slug=comment.post.slug) }}">{{ comment.post.title }}</a></td>
+                <td>{{ comment.author.username }}</td>
+                <td>{{ comment.content[:50] }}...</td>
+                <td>
+                    {% if comment.is_approved %}
+                    <span class="badge badge-success">已审核</span>
+                    {% else %}
+                    <span class="badge badge-warning">待审核</span>
+                    {% endif %}
+                </td>
+                <td>{{ comment.created_at.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    {% if not comment.is_approved %}
+                    <form method="POST" action="{{ url_for('admin.approve_comment', id=comment.id) }}" style="display:inline;">
+                        <button type="submit">通过</button>
+                    </form>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('admin.delete_comment', id=comment.id) }}" style="display:inline;">
+                        <button type="submit" onclick="return confirm('确定删除?')">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if comments.has_prev or comments.has_next %}
+    <div class="pagination">
+        {% if comments.has_prev %}
+        <a href="{{ url_for('admin.comments', page=comments.prev_num) }}">&laquo; 上一页</a>
+        {% endif %}
+        <span>第 {{ comments.page }} / {{ comments.pages }} 页</span>
+        {% if comments.has_next %}
+        <a href="{{ url_for('admin.comments', page=comments.next_num) }}">下一页 &raquo;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

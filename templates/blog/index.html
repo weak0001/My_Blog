@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}首页{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>欢迎来到我的博客</h1>
+        <p>分享技术，记录生活，与你共同成长</p>
+        <form action="{{ url_for('blog.search') }}" method="get" class="search-form">
+            <input type="text" name="q" placeholder="搜索文章..." class="search-input">
+            <button type="submit" class="search-btn">搜索</button>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-8">
+        <h2>最新文章</h2>
+        
+        {% if posts.items %}
+            {% for post in posts.items %}
+            <article class="post-card">
+                <h2><a href="{{ url_for('blog.post', slug=post.slug) }}">{{ post.title }}</a></h2>
+                <p>{{ post.summary }}</p>
+                <div class="post-meta">
+                    <span>{{ post.author.username }}</span>
+                    <span>{{ post.published_at.strftime('%Y-%m-%d') if post.published_at else post.created_at.strftime('%Y-%m-%d') }}</span>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+            <p class="empty">暂无文章</p>
+        {% endif %}
+    </div>
+
+    <aside class="col-4">
+        <div class="widget">
+            <h3>分类</h3>
+            <ul>
+                {% for category in categories %}
+                <li><a href="{{ url_for('blog.category', slug=category.slug) }}">{{ category.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="widget">
+            <h3>标签</h3>
+            <div class="tags">
+                {% for tag in tags %}
+                <a href="{{ url_for('blog.tag', slug=tag.slug) }}" class="tag">{{ tag.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}

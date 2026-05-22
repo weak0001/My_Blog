@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}文章管理{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <h1>文章管理</h1>
+
+    <div class="admin-header">
+        <a href="{{ url_for('admin.create_post') }}" class="btn-primary">新建文章</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>标题</th>
+                <th>分类</th>
+                <th>状态</th>
+                <th>发布时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for post in posts.items %}
+            <tr>
+                <td>{{ post.id }}</td>
+                <td><a href="{{ url_for('blog.post', slug=post.slug) }}">{{ post.title }}</a></td>
+                <td>{{ post.category.name if post.category else '-' }}</td>
+                <td>
+                    {% if post.is_published %}
+                    <span class="badge badge-success">已发布</span>
+                    {% else %}
+                    <span class="badge badge-secondary">草稿</span>
+                    {% endif %}
+                </td>
+                <td>{{ post.published_at.strftime('%Y-%m-%d') if post.published_at else '-' }}</td>
+                <td>
+                    <a href="{{ url_for('admin.edit_post', id=post.id) }}">编辑</a>
+                    <form method="POST" action="{{ url_for('admin.delete_post', id=post.id) }}" style="display:inline;">
+                        <button type="submit" onclick="return confirm('确定删除?')">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if posts.has_prev or posts.has_next %}
+    <div class="pagination">
+        {% if posts.has_prev %}
+        <a href="{{ url_for('admin.posts', page=posts.prev_num) }}">&laquo; 上一页</a>
+        {% endif %}
+        <span>第 {{ posts.page }} / {{ posts.pages }} 页</span>
+        {% if posts.has_next %}
+        <a href="{{ url_for('admin.posts', page=posts.next_num) }}">下一页 &raquo;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

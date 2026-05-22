@@ -1,0 +1,66 @@
+# 虚拟环境
+venv/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Python编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 日志文件
+*.log
+logs/
+
+# 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# Flask开发服务器
+*.pyc
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 部署相关
+Dockerfile
+docker-compose.yml
+nginx.conf
+
+# 临时文件
+*.tmp
+*.bak
+*.backup

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}分类管理{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <h1>分类管理</h1>
+
+    <form method="POST" action="{{ url_for('admin.create_category') }}" class="inline-form">
+        <input type="text" name="name" placeholder="分类名称" required>
+        <input type="text" name="slug" placeholder="slug (可选)">
+        <input type="text" name="description" placeholder="描述">
+        <button type="submit" class="btn-primary">添加</button>
+    </form>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>slug</th>
+                <th>描述</th>
+                <th>文章数</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+            <tr>
+                <td>{{ category.id }}</td>
+                <td>{{ category.name }}</td>
+                <td>{{ category.slug }}</td>
+                <td>{{ category.description or '-' }}</td>
+                <td>{{ category.posts.count() }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.delete_category', id=category.id) }}" style="display:inline;">
+                        <button type="submit" onclick="return confirm('确定删除?')">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}标签: {{ tag.name }}{% endblock %}
+
+{% block content %}
+<h2>标签: {{ tag.name }}</h2>
+
+{% if posts.items %}
+    {% for post in posts.items %}
+    <article class="post-card">
+        <h3><a href="{{ url_for('blog.post', slug=post.slug) }}">{{ post.title }}</a></h3>
+        <div class="post-meta">
+            <span>{{ post.published_at.strftime('%Y-%m-%d') if post.published_at else post.created_at.strftime('%Y-%m-%d') }}</span>
+            <span>阅读: {{ post.view_count }}</span>
+        </div>
+        <p>{{ post.summary }}</p>
+    </article>
+    {% endfor %}
+
+    {% if posts.has_prev or posts.has_next %}
+    <div class="pagination">
+        {% if posts.has_prev %}
+        <a href="{{ url_for('blog.tag', slug=tag.slug, page=posts.prev_num) }}">&laquo; 上一页</a>
+        {% endif %}
+        <span>第 {{ posts.page }} / {{ posts.pages }} 页</span>
+        {% if posts.has_next %}
+        <a href="{{ url_for('blog.tag', slug=tag.slug, page=posts.next_num) }}">下一页 &raquo;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+{% else %}
+    <p class="empty">暂无相关文章</p>
+{% endif %}
+{% endblock %}

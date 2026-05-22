@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}管理后台{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h1>管理后台</h1>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>文章</h3>
+            <p class="stat-number">{{ stats.posts }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>分类</h3>
+            <p class="stat-number">{{ stats.categories }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>评论</h3>
+            <p class="stat-number">{{ stats.comments }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>用户</h3>
+            <p class="stat-number">{{ stats.users }}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-6">
+            <h3>最新文章</h3>
+            <ul class="recent-list">
+                {% for post in recent_posts %}
+                <li><a href="{{ url_for('blog.post', slug=post.slug) }}">{{ post.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-6">
+            <h3>最新评论</h3>
+            <ul class="recent-list">
+                {% for comment in recent_comments %}
+                <li>{{ comment.content[:50] }}...</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <nav class="admin-nav">
+        <a href="{{ url_for('admin.posts') }}">文章管理</a>
+        <a href="{{ url_for('admin.categories') }}">分类管理</a>
+        <a href="{{ url_for('admin.comments') }}">评论管理</a>
+        <a href="{{ url_for('admin.links') }}">链接管理</a>
+    </nav>
+</div>
+{% endblock %}

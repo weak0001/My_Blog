@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}关于{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <div class="page-title">
+        <h1>关于</h1>
+        <div class="title-line"></div>
+    </div>
+
+    <div class="about-content">
+        <div class="info-card">
+            <div class="card-header">
+                <span class="card-icon">📝</span>
+                <h2>站点介绍</h2>
+            </div>
+            <div class="card-body">
+                <p>这是一个专注于Web开发技术分享的博客平台，旨在为开发者提供有价值的技术文章、教程和实战经验。</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <span class="card-icon">⚡</span>
+                <h2>核心功能</h2>
+            </div>
+            <div class="card-body">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">📄</span>
+                        <span class="feature-text">文章管理</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🏷️</span>
+                        <span class="feature-text">分类标签</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💬</span>
+                        <span class="feature-text">评论互动</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔍</span>
+                        <span class="feature-text">全文搜索</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <span class="card-icon">🛠️</span>
+                <h2>技术实现</h2>
+            </div>
+            <div class="card-body">
+                <div class="tech-list">
+                    <div class="tech-group">
+                        <span class="tech-label">后端</span>
+                        <span class="tech-items">Python · Flask · SQLAlchemy</span>
+                    </div>
+                    <div class="tech-group">
+                        <span class="tech-label">前端</span>
+                        <span class="tech-items">HTML5 · CSS3 · JavaScript</span>
+                    </div>
+                    <div class="tech-group">
+                        <span class="tech-label">数据库</span>
+                        <span class="tech-items">MySQL · SQLite</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <span class="card-icon">📬</span>
+                <h2>联系我们</h2>
+            </div>
+            <div class="card-body">
+                <p>如有任何问题或建议，欢迎通过以下方式联系：</p>
+                <a href="mailto:contact@example.com" class="contact-btn">发送邮件</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
